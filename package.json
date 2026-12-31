@@ -1,0 +1,42 @@
+{
+  "name": "repodoctor-cli",
+  "version": "0.1.0",
+  "description": "Find out why a repo won't run on your machine, and how to fix it.",
+  "type": "module",
+  "bin": {
+    "repodoctor": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cli",
+    "onboarding",
+    "developer-tools",
+    "doctor",
+    "setup"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samarth2commit/RepoDoc.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "picocolors": "^1.1.1",
+    "semver": "^7.8.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/semver": "^7.8.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

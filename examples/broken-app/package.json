@@ -1,0 +1,10 @@
+{
+  "name": "broken-app",
+  "private": true,
+  "engines": {
+    "node": ">=99"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}
