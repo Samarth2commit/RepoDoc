@@ -9,12 +9,13 @@ import { formatJson } from "./reporters/json.js";
 import { formatPretty } from "./reporters/pretty.js";
 import { runChecks } from "./runner.js";
 
-const HELP = `Usage: repodoctor [path] [--json]
+const HELP = `Usage: repodoctor [path] [--json] [--no-color]
 
 Find out why a repo won't run on your machine, and how to fix it.
 
   path         folder to check (default: current folder)
   --json       print the report as JSON
+  --no-color   disable colored output
   --help       show this help
   --version    show the version
 
@@ -27,6 +28,7 @@ async function main(): Promise<number> {
       allowPositionals: true,
       options: {
         json: { type: "boolean" },
+        "no-color": { type: "boolean" },
         help: { type: "boolean" },
         version: { type: "boolean" },
       },
@@ -54,7 +56,11 @@ async function main(): Promise<number> {
 
   const report = await runChecks(createContext(root), checks);
   // picocolors always allows colour on Windows, even when output goes to a file.
-  const useColor = pc.isColorSupported && (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
+  const useColor =
+    !values["no-color"] &&
+    !process.env.NO_COLOR &&
+    pc.isColorSupported &&
+    (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
   console.log(values.json ? formatJson(report) : formatPretty(report, useColor));
   return report.results.some((result) => result.status === "error") ? 1 : 0;
 }
