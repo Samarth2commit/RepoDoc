@@ -5,10 +5,11 @@ const ORDER: Exclude<Status, "skip">[] = ["error", "warn", "pass"];
 
 export function formatPretty(report: Report, useColor: boolean): string {
   const color = pc.createColors(useColor);
+  // Windows Terminal draws ✖, ✔ and ⚠ as emoji, which ignore colour and overlap the text.
   const symbols = {
-    error: color.red("✖"),
-    warn: color.yellow("⚠"),
-    pass: color.green("✔"),
+    error: color.red("✗"),
+    warn: color.yellow("!"),
+    pass: color.green("✓"),
   };
   const lines = [
     `${color.bold("RepoDoctor")}  ${report.name}`,
