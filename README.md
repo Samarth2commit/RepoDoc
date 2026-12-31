@@ -113,7 +113,13 @@ It also suggests the right install command for npm, pnpm, Yarn or Bun, based on 
 repodoctor              # check the current folder
 repodoctor ../my-app    # check another folder
 repodoctor --json       # print the report as JSON, for scripts and CI
+repodoctor --only node-version,ports
+repodoctor ../my-app --skip env-file,dependencies --json
 ```
+
+Use `repodoctor --help` to list the check IDs. Both flags take comma-separated IDs. If you use both,
+`--skip` removes checks from the `--only` list. Only checks that run affect the report and exit code.
+An unknown ID prints the valid IDs and exits with code 2.
 
 | Exit code | Meaning |
 | :---: | --- |
@@ -127,7 +133,7 @@ repodoctor --json       # print the report as JSON, for scripts and CI
 - [x] JSON output
 - [ ] More languages: Go, Java, Ruby, Rust, PHP
 - [ ] Services: Docker, PostgreSQL, MySQL, Redis
-- [ ] `--only` and `--skip` to choose checks
+- [x] `--only` and `--skip` to choose checks
 - [ ] Monorepo support
 - [ ] A GitHub Action that comments the report on pull requests
 - [ ] Plugins for community checks
